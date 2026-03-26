@@ -1,0 +1,1694 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Courier;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red255\green255\blue255;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c100000\c100000\c99985;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs26 \cf2 \expnd0\expndtw0\kerning0
+<!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>TrendWear - Modern Fashion</title>\
+    <style>\
+        * \{\
+            margin: 0;\
+            padding: 0;\
+            box-sizing: border-box;\
+        \}\
+\
+        :root \{\
+            --primary-color: #2c3e50;\
+            --secondary-color: #3498db;\
+            --accent-color: #e74c3c;\
+            --text-light: #7f8c8d;\
+            --white: #ffffff;\
+            --light-bg: #f8f9fa;\
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);\
+        \}\
+\
+        body \{\
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\
+            line-height: 1.6;\
+            color: var(--primary-color);\
+        \}\
+\
+        /* Navigation */\
+        .navbar \{\
+            background: var(--white);\
+            box-shadow: var(--shadow);\
+            position: fixed;\
+            top: 0;\
+            width: 100%;\
+            z-index: 1000;\
+            transition: all 0.3s ease;\
+        \}\
+\
+        .nav-container \{\
+            max-width: 1200px;\
+            margin: 0 auto;\
+            padding: 1rem 2rem;\
+            display: flex;\
+            justify-content: space-between;\
+            align-items: center;\
+        \}\
+\
+        .logo \{\
+            font-size: 1.8rem;\
+            font-weight: bold;\
+            color: var(--secondary-color);\
+            text-decoration: none;\
+        \}\
+\
+        .nav-menu \{\
+            display: flex;\
+            list-style: none;\
+            gap: 2rem;\
+        \}\
+\
+        .nav-link \{\
+            text-decoration: none;\
+            color: var(--primary-color);\
+            font-weight: 500;\
+            transition: color 0.3s ease;\
+            position: relative;\
+        \}\
+\
+        .nav-link:hover \{\
+            color: var(--secondary-color);\
+        \}\
+\
+        .nav-link.active::after \{\
+            content: '';\
+            position: absolute;\
+            bottom: -5px;\
+            left: 0;\
+            width: 100%;\
+            height: 2px;\
+            background: var(--secondary-color);\
+        \}\
+\
+        .hamburger \{\
+            display: none;\
+            flex-direction: column;\
+            cursor: pointer;\
+            gap: 4px;\
+        \}\
+\
+        .hamburger span \{\
+            width: 25px;\
+            height: 3px;\
+            background: var(--primary-color);\
+            transition: 0.3s;\
+        \}\
+\
+        /* Hero Section */\
+        .hero \{\
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));\
+            color: var(--white);\
+            padding: 120px 2rem 80px;\
+            text-align: center;\
+        \}\
+\
+        .hero h1 \{\
+            font-size: clamp(2.5rem, 5vw, 4rem);\
+            margin-bottom: 1rem;\
+            opacity: 0;\
+            animation: fadeInUp 1s ease forwards;\
+        \}\
+\
+        .hero p \{\
+            font-size: 1.3rem;\
+            margin-bottom: 2rem;\
+            max-width: 600px;\
+            margin-left: auto;\
+            margin-right: auto;\
+            opacity: 0;\
+            animation: fadeInUp 1s ease 0.3s forwards;\
+        \}\
+\
+        .cta-button \{\
+            display: inline-block;\
+            background: var(--accent-color);\
+            color: var(--white);\
+            padding: 1rem 2.5rem;\
+            border-radius: 50px;\
+            text-decoration: none;\
+            font-weight: 600;\
+            transition: all 0.3s ease;\
+            opacity: 0;\
+            animation: fadeInUp 1s ease 0.6s forwards;\
+        \}\
+\
+        .cta-button:hover \{\
+            transform: translateY(-3px);\
+            box-shadow: 0 15px 35px rgba(231, 76, 60, 0.4);\
+        \}\
+\
+        /* Sections */\
+        .section \{\
+            padding: 80px 2rem;\
+            max-width: 1200px;\
+            margin: 0 auto;\
+        \}\
+\
+        .section h2 \{\
+            text-align: center;\
+            font-size: 2.5rem;\
+            margin-bottom: 3rem;\
+            color: var(--primary-color);\
+        \}\
+\
+        /* Products */\
+        .products-grid \{\
+            display: grid;\
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\
+            gap: 2rem;\
+            margin-top: 2rem;\
+        \}\
+\
+        .product-card \{\
+            background: var(--white);\
+            border-radius: 20px;\
+            overflow: hidden;\
+            box-shadow: var(--shadow);\
+            transition: all 0.3s ease;\
+            cursor: pointer;\
+        \}\
+\
+        .product-card:hover \{\
+            transform: translateY(-10px);\
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);\
+        \}\
+\
+        .product-image \{\
+            width: 100%;\
+            height: 250px;\
+            object-fit: cover;\
+            transition: transform 0.3s ease;\
+        \}\
+\
+        .product-card:hover .product-image \{\
+            transform: scale(1.05);\
+        \}\
+\
+        .product-info \{\
+            padding: 1.5rem;\
+        \}\
+\
+        .product-title \{\
+            font-size: 1.3rem;\
+            margin-bottom: 0.5rem;\
+            color: var(--primary-color);\
+        \}\
+\
+        .product-price \{\
+            font-size: 1.5rem;\
+            font-weight: bold;\
+            color: var(--accent-color);\
+            margin-bottom: 1rem;\
+        \}\
+\
+        .add-to-cart \{\
+            width: 100%;\
+            background: var(--secondary-color);\
+            color: var(--white);\
+            border: none;\
+            padding: 0.8rem;\
+            border-radius: 10px;\
+            font-size: 1rem;\
+            cursor: pointer;\
+            transition: background 0.3s ease;\
+        \}\
+\
+        .add-to-cart:hover \{\
+            background: #2980b9;\
+        \}\
+\
+        /* Contact */\
+        .contact-container \{\
+            display: grid;\
+            grid-template-columns: 1fr 1fr;\
+            gap: 4rem;\
+            margin-top: 2rem;\
+        \}\
+\
+        .contact-info \{\
+            display: flex;\
+            flex-direction: column;\
+            gap: 1.5rem;\
+        \}\
+\
+        .contact-item \{\
+            display: flex;\
+            align-items: center;\
+            gap: 1rem;\
+        \}\
+\
+        .contact-item i \{\
+            background: var(--secondary-color);\
+            color: var(--white);\
+            width: 50px;\
+            height: 50px;\
+            border-radius: 50%;\
+            display: flex;\
+            align-items: center;\
+            justify-content: center;\
+            font-size: 1.2rem;\
+        \}\
+\
+        .contact-form \{\
+            background: var(--white);\
+            padding: 2rem;\
+            border-radius: 20px;\
+            box-shadow: var(--shadow);\
+        \}\
+\
+        .form-group \{\
+            margin-bottom: 1.5rem;\
+        \}\
+\
+        .form-group label \{\
+            display: block;\
+            margin-bottom: 0.5rem;\
+            font-weight: 500;\
+        \}\
+\
+        .form-group input,\
+        .form-group textarea \{\
+            width: 100%;\
+            padding: 1rem;\
+            border: 2px solid #e1e8ed;\
+            border-radius: 10px;\
+            font-size: 1rem;\
+            transition: border-color 0.3s ease;\
+        \}\
+\
+        .form-group input:focus,\
+        .form-group textarea:focus \{\
+            outline: none;\
+            border-color: var(--secondary-color);\
+        \}\
+\
+        .submit-btn \{\
+            background: var(--secondary-color);\
+            color: var(--white);\
+            border: none;\
+            padding: 1rem 2rem;\
+            border-radius: 10px;\
+            font-size: 1.1rem;\
+            cursor: pointer;\
+            width: 100%;\
+            transition: background 0.3s ease;\
+        \}\
+\
+        .submit-btn:hover \{\
+            background: #2980b9;\
+        \}\
+\
+        /* Footer */\
+        .footer \{\
+            background: var(--primary-color);\
+            color: var(--white);\
+            text-align: center;\
+            padding: 2rem;\
+        \}\
+\
+        /* Animations */\
+        @keyframes fadeInUp \{\
+            from \{\
+                opacity: 0;\
+                transform: translateY(30px);\
+            \}\
+            to \{\
+                opacity: 1;\
+                transform: translateY(0);\
+            \}\
+        \}\
+\
+        /* Responsive Design */\
+        @media (max-width: 768px) \{\
+            .hamburger \{\
+                display: flex;\
+            \}\
+\
+            .nav-menu \{\
+                position: fixed;\
+                left: -100%;\
+                top: 70px;\
+                flex-direction: column;\
+                background: var(--white);\
+                width: 100%;\
+                text-align: center;\
+                transition: 0.3s;\
+                box-shadow: var(--shadow);\
+                padding: 2rem 0;\
+            \}\
+\
+            .nav-menu.active \{\
+                left: 0;\
+            \}\
+\
+            .contact-container \{\
+                grid-template-columns: 1fr;\
+                gap: 2rem;\
+            \}\
+\
+            .hero \{\
+                padding: 100px 1rem 60px;\
+            \}\
+\
+            .section \{\
+                padding: 60px 1rem;\
+            \}\
+        \}\
+\
+        /* Scroll behavior */\
+        html \{\
+            scroll-behavior: smooth;\
+        \}\
+    </style>\
+</head>\
+<body>\
+    <!-- Navigation -->\
+    <nav class="navbar">\
+        <div class="nav-container">\
+            <a href="#home" class="logo">TrendWear</a>\
+            <ul class="nav-menu" id="navMenu">\
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>\
+                <li><a href="#products" class="nav-link" data-page="products">Products</a></li>\
+                <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>\
+            </ul>\
+            <div class="hamburger" id="hamburger">\
+                <span></span>\
+                <span></span>\
+                <span></span>\
+            </div>\
+        </div>\
+    </nav>\
+\
+    <!-- Hero Section -->\
+    <section id="home" class="hero">\
+        <div class="hero-content">\
+            <h1>Modern Fashion for Everyone</h1>\
+            <p>Discover the latest trends in clothing with our premium collection. Quality, style, and comfort combined.</p>\
+            <a href="#products" class="cta-button">Shop Now</a>\
+        </div>\
+    </section>\
+\
+    <!-- Products Section -->\
+    <section id="products" class="section">\
+        <h2>Featured Collection</h2>\
+        <div class="products-grid">\
+            <div class="product-card">\
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=250&fit=crop" alt="Denim Jacket" class="product-image">\
+                <div class="product-info">\
+                    <h3 class="product-title">Classic Denim Jacket</h3>\
+                    <div class="product-price">$89.99</div>\
+                    <button class="add-to-cart" onclick="addToCart('Classic Denim Jacket', 89.99)">Add to Cart</button>\
+                </div>\
+            </div>\
+            <div class="product-card">\
+                <img src="https://images.unsplash.com/photo-1596770524103-e6d8d8eab37e?w=400&h=250&fit=crop" alt="White T-Shirt" class="product-image">\
+                <div class="product-info">\
+                    <h3 class="product-title">Premium White T-Shirt</h3>\
+                    <div class="product-price">$29.99</div>\
+                    <button class="add-to-cart" onclick="addToCart('Premium White T-Shirt', 29.99)">Add to Cart</button>\
+                </div>\
+            </div>\
+            <div class="product-card">\
+                <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400&h=250&fit=crop" alt="Cargo Pants" class="product-image">\
+                <div class="product-info">\
+                    <h3 class="product-title">Urban Cargo Pants</h3>\
+                    <div class="product-price">$69.99</div>\
+                    <button class="add-to-cart" onclick="addToCart('Urban Cargo Pants', 69.99)">Add to Cart</button>\
+                </div>\
+            </div>\
+            <div class="product-card">\
+                <img src="https://images.unsplash.com/photo-1598033124236-39d85e1af20c?w=400&h=250&fit=crop" alt="Sneakers" class="product-image">\
+                <div class="product-info">\
+                    <h3 class="product-title">Modern Sneakers</h3>\
+                    <div class="product-price">$119.99</div>\
+                    <button class="add-to-cart" onclick="addToCart('Modern Sneakers', 119.99)">Add to Cart</button>\
+                </div>\
+            </div>\
+            <div class="product-card">\
+                <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=250&fit=crop" alt="Leather Jacket" class="product-image">\
+                <div class="product-info">\
+                    <h3 class="product-title">Genuine Leather Jacket</h3>\
+                    <div class="product-price">$199.99</div>\
+                    <button class="add-to-cart" onclick="addToCart('Genuine Leather Jacket', 199.99)">Add to Cart</button>\
+                </div>\
+            </div>\
+            <div class="product-card">\
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=250&fit=crop" alt="Hoodie" class="product-image">\
+                <div class="product-info">\
+                    <h3 class="product-title">Cozy Hoodie</h3>\
+                    <div class="product-price">$49.99</div>\
+                    <button class="add-to-cart" onclick="addToCart('Cozy Hoodie', 49.99)">Add to Cart</button>\
+                </div>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- Contact Section -->\
+    <section id="contact" class="section">\
+        <h2>Get In Touch</h2>\
+        <div class="contact-container">\
+            <div class="contact-info">\
+                <div class="contact-item">\
+                    <div>\uc0\u55357 \u56525 </div>\
+                    <div>\
+                        <h4>Visit Us</h4>\
+                        <p>123 Fashion Street<br>Style City, SC 12345</p>\
+                    </div>\
+                </div>\
+                <div class="contact-item">\
+                    <div>\uc0\u55357 \u56542 </div>\
+                    <div>\
+                        <h4>Call Us</h4>\
+                        <p>+1 (555) 123-4567</p>\
+                    </div>\
+                </div>\
+                <div class="contact-item">\
+                    <div>\uc0\u9993 \u65039 </div>\
+                    <div>\
+                        <h4>Email Us</h4>\
+                        <p>hello@trendwear.com</p>\
+                    </div>\
+                </div>\
+                <div class="contact-item">\
+                    <div>\uc0\u55357 \u56658 </div>\
+                    <div>\
+                        <h4>Hours</h4>\
+                        <p>Mon-Sat: 9AM-8PM<br>Sunday: 10AM-6PM</p>\
+                    </div>\
+                </div>\
+            </div>\
+            <form class="contact-form" onsubmit="submitContact(event)">\
+                <div class="form-group">\
+                    <label for="name">Name</label>\
+                    <input type="text" id="name" required>\
+                </div>\
+                <div class="form-group">\
+                    <label for="email">Email</label>\
+                    <input type="email" id="email" required>\
+                </div>\
+                <div class="form-group">\
+                    <label for="message">Message</label>\
+                    <textarea id="message" rows="5" required></textarea>\
+                </div>\
+                <button type="submit" class="submit-btn">Send Message</button>\
+            </form>\
+        </div>\
+    </div>\
+\
+    <!-- Footer -->\
+    <footer class="footer">\
+        <p>&copy; 2024 TrendWear. All rights reserved. | Made with \uc0\u10084 \u65039  for modern fashion lovers.</p>\
+    </footer>\
+\
+    <script>\
+        // Mobile Navigation Toggle\
+        const hamburger = document.getElementById('hamburger');\
+        const navMenu = document.getElementById('navMenu');\
+\
+        hamburger.addEventListener('click', () => \{\
+            navMenu.classList.toggle('active');\
+        \});\
+\
+        // Close mobile menu when clicking on a link\
+        document.querySelectorAll('.nav-link').forEach(link => \{\
+            link.addEventListener('click', () => \{\
+                navMenu.classList.remove('active');\
+            \});\
+        \});\
+\
+        // Smooth scrolling and active nav link\
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => \{\
+            anchor.addEventListener('click', function (e) \{\
+                e.preventDefault();\
+                const target = document.querySelector(this.getAttribute('href'));\
+                if (target) \{\
+                    target.scrollIntoView(\{\
+                        behavior: 'smooth',\
+                        block: 'start'\
+                    \});\
+                \}\
+            \});\
+        \});\
+\
+        // Update active nav link on scroll\
+        window.addEventListener('scroll', () => \{\
+            let current = '';\
+            const sections = document.querySelectorAll('section');\
+            const scrollPos = window.scrollY + 100;\
+\
+            sections.forEach(section => \{\
+                if (scrollPos >= section.offsetTop) \{\
+                    current = section.getAttribute('id');\
+                \}\
+            \});\
+\
+            document.querySelectorAll('.nav-link').forEach(link => \{\
+                link.classList.remove('active');\
+                if (link.getAttribute('data-page') === current) \{\
+                    link.classList.add('active');\
+                \}\
+            \});\
+        \});\
+\
+        // Navbar background on scroll\
+        window.addEventListener('scroll', () => \{\
+            const navbar = document.querySelector('.navbar');\
+            if (window.scrollY > 50) \{\
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';\
+                navbar.style.backdropFilter = 'blur(10px)';\
+            \} else \{\
+                navbar.style.background = '#ffffff';\
+                navbar.style.backdropFilter = 'none';\
+            \}\
+        \});\
+\
+        // Cart functionality\
+        let cart = [];\
+        function addTo\
+/* Reset \uc0\u1608  Variables */\
+* \{\
+    margin: 0;\
+    padding: 0;\
+    box-sizing: border-box;\
+\}\
+\
+:root \{\
+    /* \uc0\u1575 \u1604 \u1571 \u1604 \u1608 \u1575 \u1606  \u1575 \u1604 \u1571 \u1587 \u1575 \u1587 \u1610 \u1577  */\
+    --primary-color: #1a1a2e;\
+    --secondary-color: #16213e;\
+    --accent-color: #0f3460;\
+    --success-color: #e94560;\
+    --warning-color: #f4d03f;\
+    --text-primary: #333333;\
+    --text-secondary: #666666;\
+    --text-light: #999999;\
+    --white: #ffffff;\
+    --light-gray: #f8f9fa;\
+    --gray: #e9ecef;\
+    --dark-gray: #dee2e6;\
+    \
+    /* \uc0\u1575 \u1604 \u1592 \u1604 \u1575 \u1604  */\
+    --shadow-sm: 0 2px 10px rgba(0,0,0,0.08);\
+    --shadow-md: 0 10px 30px rgba(0,0,0,0.12);\
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);\
+    \
+    /* \uc0\u1575 \u1604 \u1582 \u1591 \u1608 \u1591  */\
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\
+    --font-secondary: 'Poppins', sans-serif;\
+    \
+    /* \uc0\u1575 \u1604 \u1605 \u1587 \u1575 \u1601 \u1575 \u1578  */\
+    --spacing-xs: 0.5rem;\
+    --spacing-sm: 1rem;\
+    --spacing-md: 1.5rem;\
+    --spacing-lg: 2rem;\
+    --spacing-xl: 3rem;\
+    --spacing-2xl: 4rem;\
+\}\
+\
+/* \uc0\u1575 \u1604 \u1582 \u1591 \u1608 \u1591  \u1575 \u1604 \u1593 \u1575 \u1605 \u1577  */\
+body \{\
+    font-family: var(--font-primary);\
+    line-height: 1.6;\
+    color: var(--text-primary);\
+    background: var(--light-gray);\
+    overflow-x: hidden;\
+\}\
+\
+/* \uc0\u1575 \u1604 \u1578 \u1606 \u1602 \u1604  \u1575 \u1604 \u1593 \u1604 \u1608 \u1610  */\
+.navbar \{\
+    position: fixed;\
+    top: 0;\
+    width: 100%;\
+    background: rgba(255, 255, 255, 0.95);\
+    backdrop-filter: blur(20px);\
+    box-shadow: var(--shadow-sm);\
+    z-index: 1000;\
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\
+\}\
+\
+.nav-container \{\
+    max-width: 1400px;\
+    margin: 0 auto;\
+    padding: var(--spacing-md) var(--spacing-xl);\
+    display: flex;\
+    justify-content: space-between;\
+    align-items: center;\
+\}\
+\
+.logo \{\
+    font-family: var(--font-secondary);\
+    font-size: 1.8rem;\
+    font-weight: 700;\
+    background: linear-gradient(135deg, var(--accent-color), var(--success-color));\
+    -webkit-background-clip: text;\
+    -webkit-text-fill-color: transparent;\
+    background-clip: text;\
+    text-decoration: none;\
+    transition: transform 0.3s ease;\
+\}\
+\
+.logo:hover \{\
+    transform: scale(1.05);\
+\}\
+\
+.nav-menu \{\
+    display: flex;\
+    list-style: none;\
+    gap: var(--spacing-lg);\
+\}\
+\
+.nav-link \{\
+    position: relative;\
+    text-decoration: none;\
+    color: var(--text-primary);\
+    font-weight: 500;\
+    padding: var(--spacing-xs) var(--spacing-sm);\
+    transition: all 0.3s ease;\
+    border-radius: 8px;\
+\}\
+\
+.nav-link:hover,\
+.nav-link.active \{\
+    color: var(--accent-color);\
+    background: rgba(15, 52, 96, 0.1);\
+\}\
+\
+.nav-link.active::after \{\
+    content: '';\
+    position: absolute;\
+    bottom: 0;\
+    left: 50%;\
+    transform: translateX(-50%);\
+    width: 60%;\
+    height: 3px;\
+    background: linear-gradient(90deg, var(--accent-color), var(--success-color));\
+    border-radius: 2px;\
+\}\
+\
+/* \uc0\u1602 \u1575 \u1574 \u1605 \u1577  \u1575 \u1604 \u1607 \u1575 \u1605 \u1576 \u1585 \u1594 \u1585  */\
+.hamburger \{\
+    display: none;\
+    flex-direction: column;\
+    gap: 4px;\
+    cursor: pointer;\
+    padding: var(--spacing-sm);\
+\}\
+\
+.hamburger span \{\
+    width: 28px;\
+    height: 3px;\
+    background: var(--text-primary);\
+    border-radius: 2px;\
+    transition: all 0.3s ease;\
+\}\
+\
+/* \uc0\u1575 \u1604 \u1602 \u1587 \u1605  \u1575 \u1604 \u1585 \u1574 \u1610 \u1587 \u1610  (Hero) */\
+.hero \{\
+    min-height: 100vh;\
+    background: linear-gradient(135deg, \
+        rgba(26, 26, 46, 0.95) 0%,\
+        rgba(22, 33, 62, 0.95) 50%,\
+        rgba(15, 52, 96, 0.95) 100%\
+    );\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    text-align: center;\
+    color: var(--white);\
+    position: relative;\
+    overflow: hidden;\
+\}\
+\
+.hero::before \{\
+    content: '';\
+    position: absolute;\
+    top: 0;\
+    left: 0;\
+    right: 0;\
+    bottom: 0;\
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23e94560" stop-opacity="0.1"/><stop offset="100%" stop-color="%230f3460" stop-opacity="0"/></radialGradient></defs><circle cx="300" cy="200" r="200" fill="url(%23a)"><animate attributeName="r" values="200;250;200" dur="6s" repeatCount="indefinite"/></circle><circle cx="700" cy="800" r="150" fill="url(%23a)"><animate attributeName="r" values="150;200;150" dur="8s" repeatCount="indefinite"/></circle></svg>');\
+    animation: float 20s ease-in-out infinite;\
+\}\
+\
+@keyframes float \{\
+    0%, 100% \{ transform: translateY(0px) rotate(0deg); \}\
+    50% \{ transform: translateY(-20px) rotate(180deg); \}\
+\}\
+\
+.hero-content \{\
+    max-width: 800px;\
+    padding: 0 var(--spacing-xl);\
+    z-index: 2;\
+    animation: fadeInUp 1s ease-out;\
+\}\
+\
+.hero h1 \{\
+    font-family: var(--font-secondary);\
+    font-size: clamp(3rem, 6vw, 5rem);\
+    font-weight: 800;\
+    line-height: 1.1;\
+    margin-bottom: var(--spacing-lg);\
+    background: linear-gradient(135deg, var(--white), rgba(255,255,255,0.8));\
+    -webkit-background-clip: text;\
+    -webkit-text-fill-color: transparent;\
+    background-clip: text;\
+\}\
+\
+.hero p \{\
+    font-size: 1.3rem;\
+    margin-bottom: var(--spacing-2xl);\
+    opacity: 0.9;\
+    animation: fadeInUp 1s ease-out 0.2s both;\
+\}\
+\
+.cta-button \{\
+    display: inline-flex;\
+    align-items: center;\
+    gap: var(--spacing-sm);\
+    background: linear-gradient(135deg, var(--success-color), #d63384);\
+    color: var(--white);\
+    padding: var(--spacing-md) var(--spacing-2xl);\
+    border-radius: 50px;\
+    text-decoration: none;\
+    font-weight: 600;\
+    font-size: 1.1rem;\
+    box-shadow: var(--shadow-lg);\
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);\
+    animation: fadeInUp 1s ease-out 0.4s both;\
+    position: relative;\
+    overflow: hidden;\
+\}\
+\
+.cta-button::before \{\
+    content: '';\
+    position: absolute;\
+    top: 0;\
+    left: -100%;\
+    width: 100%;\
+    height: 100%;\
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);\
+    transition: left 0.6s;\
+\}\
+\
+.cta-button:hover::before \{\
+    left: 100%;\
+\}\
+\
+.cta-button:hover \{\
+    transform: translateY(-4px);\
+    box-shadow: 0 25px 50px rgba(233, 69, 96, 0.4);\
+\}\
+\
+/* \uc0\u1575 \u1604 \u1571 \u1602 \u1587 \u1575 \u1605  \u1575 \u1604 \u1593 \u1575 \u1605 \u1577  */\
+.section \{\
+    padding: var(--spacing-2xl) var(--spacing-xl);\
+    max-width: 1400px;\
+    margin: 0 auto;\
+\}\
+\
+.section-title \{\
+    text-align: center;\
+    font-family: var(--font-secondary);\
+    font-size: clamp(2.5rem, 4vw, 3.5rem);\
+    font-weight: 700;\
+    margin-bottom: var(--spacing-2xl);\
+    background: linear-gradient(135deg, var(--accent-color), var(--success-color));\
+    -webkit-background-clip: text;\
+    -webkit-text-fill-color: transparent;\
+    background-clip: text;\
+\}\
+\
+/* \uc0\u1602 \u1587 \u1605  \u1575 \u1604 \u1605 \u1606 \u1578 \u1580 \u1575 \u1578  */\
+.products-grid \{\
+    display: grid;\
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));\
+    gap: var(--spacing-xl);\
+\}\
+\
+.product-card \{\
+    background: var(--white);\
+    border-radius: 24px;\
+    overflow: hidden;\
+    box-shadow: var(--shadow-md);\
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);\
+    position: relative;\
+\}\
+\
+.product-card::before \{\
+    content: '';\
+    position: absolute;\
+    top: 0;\
+    left: 0;\
+    right: 0;\
+    height: 4px;\
+    background: linear-gradient(90deg, var(--success-color), var(--accent-color));\
+    transform: scaleX(0);\
+    transition: transform 0.3s ease;\
+\}\
+\
+.product-card:hover::before \{\
+    transform: scaleX(1);\
+\}\
+\
+.product-card:hover \{\
+    transform: translateY(-12px) scale(1.02);\
+    box-shadow: var(--shadow-lg);\
+\}\
+\
+.product-image \{\
+    width: 100%;\
+    height: 280px;\
+    object-fit: cover;\
+    transition: transform 0.5s ease;\
+\}\
+\
+.product-card:hover .product-image \{\
+    transform: scale(1.08);\
+\}\
+\
+.product-info \{\
+    padding: var(--spacing-xl);\
+\}\
+\
+.product-title \{\
+    font-family: var(--font-secondary);\
+    font-size: 1.4rem;\
+    font-weight: 600;\
+    margin-bottom: var(--spacing-sm);\
+    color: var(--text-primary);\
+\}\
+\
+.product-price \{\
+    font-size: 1.8rem;\
+    font-weight: 800;\
+    color: var(--success-color);\
+    margin-bottom: var(--spacing-md);\
+\}\
+\
+.add-to-cart \{\
+    width: 100%;\
+    background: linear-gradient(135deg, var(--accent-color), var(--success-color));\
+    color: var(--white);\
+    border: none;\
+    padding: var(--spacing-md);\
+    border-radius: 16px;\
+    font-size: 1rem;\
+    font-weight: 600;\
+    cursor: pointer;\
+    transition: all 0.3s ease;\
+    position: relative;\
+    overflow: hidden;\
+\}\
+\
+.add-to-cart:hover \{\
+    transform: translateY(-2px);\
+    box-shadow: 0 10px 25px rgba(15, 52, 96, 0.4);\
+\}\
+\
+.add-to-cart:active \{\
+    transform: translateY(0);\
+\}\
+\
+/* \uc0\u1602 \u1587 \u1605  \u1575 \u1604 \u1578 \u1608 \u1575 \u1589 \u1604  */\
+.contact-container \{\
+    display: grid;\
+    grid-template-columns: 1fr 1fr;\
+    gap: var(--spacing-2xl);\
+    margin-top: var(--spacing-xl);\
+\}\
+\
+.contact-info \{\
+    display: flex;\
+    flex-direction: column;\
+    gap: var(--spacing-lg);\
+\}\
+\
+.contact-item \{\
+    display: flex;\
+    align-items: flex-start;\
+    gap: var(--spacing-lg);\
+    padding: var(--spacing-lg);\
+    background: var(--white);\
+    border-radius: 20px;\
+    box-shadow: var(--shadow-sm);\
+    transition: transform 0.3s ease;\
+\}\
+\
+.contact-item:hover \{\
+    transform: translateX(8px);\
+\}\
+\
+.contact-icon \{\
+    width: 60px;\
+    height: 60px;\
+    border-radius: 16px;\
+    background: linear-gradient(135deg, var(--accent-color), var(--success-color));\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 1.5rem;\
+    color: var(--white);\
+    flex-shrink: 0;\
+\}\
+\
+.contact-details h4 \{\
+    font-family: var(--font-secondary);\
+    font-size: 1.2rem;\
+    margin-bottom: var(--spacing-xs);\
+    color: var(--text-primary);\
+\}\
+\
+.contact-details p \{\
+    color: var(--text-secondary);\
+    line-height: 1.5;\
+\}\
+\
+.contact-form \{\
+    background: var(--white);\
+    padding: var(--spacing-2xl);\
+    border-radius: 24px;\
+    box-shadow: var(--shadow-md);\
+\}\
+\
+.form-group \{\
+    margin-bottom: var(--spacing-lg);\
+\}\
+\
+.form-group label \{\
+    display: block;\
+    margin-bottom: var(--spacing-sm);\
+    font-weight: 600;\
+    color: var(--text-primary);\
+\}\
+\
+.form-group input,\
+.form-group textarea \{\
+    width: 100%;\
+    padding: var(--spacing-md);\
+    border: 2px solid var(--gray);\
+    border-radius: 16px;\
+    font-size: 1rem;\
+    font-family: inherit;\
+    transition: all 0.3s ease;\
+    background: var(--light-gray);\
+\}\
+\
+.form-group input:focus,\
+.form-group textarea:focus \{\
+    outline: none;\
+    border-color: var(--accent-color);\
+    background: var(--white);\
+    box-shadow: 0 0 0 4px rgba(15, 52, 96, 0.1);\
+\}\
+\
+.submit-btn \{\
+    width: 100%;\
+    background: linear-gradient(135deg, var(--success-color), #d63384);\
+    color: var(--white);\
+    border: none;\
+    padding: var(--spacing-lg) var(--spacing-2xl);\
+    border-radius: 16px;\
+    font-size: 1.1rem;\
+    font-weight: 600;\
+    cursor: pointer;\
+    transition: all 0.3s ease;\
+\}\
+\
+.submit-btn:hover \{\
+    transform: translateY(-2px);\
+    box-shadow: 0 15px 35px rgba(233, 69, 96, 0.4);\
+\}\
+\
+/* \uc0\u1575 \u1604 \u1601 \u1608 \u1578 \u1585  */\
+.footer \{\
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));\
+    color: var(--white);\
+    text-align: center;\
+    padding: var(--spacing-2xl) var(--spacing-xl);\
+\}\
+\
+.footer p \{\
+    opacity: 0.9;\
+\}\
+\
+/* \uc0\u1575 \u1604 \u1585 \u1587 \u1608 \u1605  \u1575 \u1604 \u1605 \u1578 \u1581 \u1585 \u1603 \u1577  */\
+@keyframes fadeInUp \{\
+    from \{\
+        opacity: 0;\
+        transform: translateY(40px);\
+    \}\
+    to \{\
+        opacity: 1;\
+        transform: translateY(0);\
+    \}\
+\}\
+\
+@keyframes slideInLeft \{\
+    from \{\
+        opacity: 0;\
+        transform: translateX(-40px);\
+    \}\
+    to \{\
+        opacity: 1;\
+        transform: translateX(0);\
+    \}\
+\}\
+\
+/* \uc0\u1575 \u1604 \u1578 \u1589 \u1605 \u1610 \u1605  \u1575 \u1604 \u1605 \u1578 \u1580 \u1575 \u1608 \u1576  */\
+@media (max-width: 1024px) \{\
+    .products-grid \{\
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));\
+        gap: var(--spacing-lg);\
+    \}\
+\}\
+\
+@media (max-width: 768px) \{\
+    .hamburger \{\
+        display: flex;\
+    \}\
+\
+    .nav-menu \{\
+        position: fixed;\
+        left: -100%;\
+        top: 100%;\
+        flex-direction: column;\
+        width: 100%;\
+        background: var(--white);\
+        padding: var(--spacing-xl) 0;\
+        box-shadow: var(--shadow-lg);\
+        transition: left 0.3s ease;\
+    \}\
+\
+    .nav-menu.active \{\
+        left: 0;\
+    \}\
+\
+    .nav-menu li \{\
+        margin: var(--spacing-md) 0;\
+    \}\
+\
+    .contact-container \{\
+        grid-template-columns: 1fr;\
+        gap: var(--spacing-xl);\
+    \}\
+\
+    .section \{\
+        padding: var(--spacing-xl) var(--spacing-lg);\
+    \}\
+\
+    .hero \{\
+        padding: 0 var(--spacing-lg);\
+        min-height: 90vh;\
+    \}\
+\}\
+\
+@media (max-width: 480px) \{\
+    .nav-container,\
+    .section \{\
+        padding-left: var(--spacing-md);\
+        padding-right: var(--spacing-md);\
+    \}\
+    \
+    .product-info \{\
+        padding: var(--spacing-lg);\
+    \}\
+\}\
+\
+/* \uc0\u1578 \u1581 \u1587 \u1610 \u1606 \u1575 \u1578  \u1573 \u1590 \u1575 \u1601 \u1610 \u1577  */\
+html \{\
+    scroll-behavior: smooth;\
+    scroll-padding-top: 100px;\
+\}\
+\
+/* \uc0\u1578 \u1571 \u1579 \u1610 \u1585  \u1575 \u1604 \u1578 \u1605 \u1585 \u1610 \u1585  */\
+.fade-in \{\
+    opacity: 0;\
+    transform: translateY(30px);\
+    transition: all 0.8s ease;\
+\}\
+\
+.fade-in.visible \{\
+    opacity: 1;\
+    transform: translateY(0);\
+\}\
+// ============================================\
+// HARAKAT JS - TrendWear Interactive Effects\
+// ============================================\
+\
+class TrendWearEffects \{\
+    constructor() \{\
+        this.init();\
+        this.cart = JSON.parse(localStorage.getItem('trendwear-cart')) || [];\
+        this.cartCount = 0;\
+        this.initScrollTrigger = 100;\
+    \}\
+\
+    // \uc0\u1576 \u1583 \u1575 \u1610 \u1577  \u1575 \u1604 \u1578 \u1607 \u1610 \u1574 \u1577 \
+    init() \{\
+        this.setupNavigation();\
+        this.setupScrollAnimations();\
+        this.setupProductInteractions();\
+        this.setupContactForm();\
+        this.setupCartSystem();\
+        this.setupHeroAnimation();\
+        this.setupParallax();\
+        this.updateCartUI();\
+        this.loadProducts();\
+        \
+        // Event Listeners\
+        window.addEventListener('scroll', this.handleScroll.bind(this));\
+        window.addEventListener('resize', this.handleResize.bind(this));\
+        window.addEventListener('load', this.handleLoad.bind(this));\
+    \}\
+\
+    // ============================================\
+    // \uc0\u1575 \u1604 \u1578 \u1606 \u1602 \u1604  \u1575 \u1604 \u1584 \u1603 \u1610  (Smart Navigation)\
+    // ============================================\
+    setupNavigation() \{\
+        const hamburger = document.getElementById('hamburger');\
+        const navMenu = document.getElementById('navMenu');\
+        const navLinks = document.querySelectorAll('.nav-link');\
+\
+        // Mobile Menu Toggle\
+        if (hamburger && navMenu) \{\
+            hamburger.addEventListener('click', (e) => \{\
+                e.stopPropagation();\
+                navMenu.classList.toggle('active');\
+                hamburger.classList.toggle('active');\
+                document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';\
+            \});\
+        \}\
+\
+        // Close menu on link click\
+        navLinks.forEach(link => \{\
+            link.addEventListener('click', () => \{\
+                navMenu?.classList.remove('active');\
+                hamburger?.classList.remove('active');\
+                document.body.style.overflow = '';\
+            \});\
+        \});\
+\
+        // Smooth scrolling\
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => \{\
+            anchor.addEventListener('click', function(e) \{\
+                e.preventDefault();\
+                const target = document.querySelector(this.getAttribute('href'));\
+                if (target) \{\
+                    target.scrollIntoView(\{\
+                        behavior: 'smooth',\
+                        block: 'start'\
+                    \});\
+                \}\
+            \});\
+        \});\
+    \}\
+\
+    // ============================================\
+    // \uc0\u1581 \u1585 \u1603 \u1575 \u1578  \u1575 \u1604 \u1578 \u1605 \u1585 \u1610 \u1585  (Scroll Animations)\
+    // ============================================\
+    setupScrollAnimations() \{\
+        this.observer = new IntersectionObserver((entries) => \{\
+            entries.forEach(entry => \{\
+                if (entry.isIntersecting) \{\
+                    entry.target.classList.add('visible');\
+                \}\
+            \});\
+        \}, \{\
+            threshold: 0.1,\
+            rootMargin: '0px 0px -50px 0px'\
+        \});\
+\
+        document.querySelectorAll('.fade-in, .product-card, .contact-item').forEach(el => \{\
+            this.observer.observe(el);\
+        \});\
+    \}\
+\
+    handleScroll() \{\
+        this.updateNavbar();\
+        this.updateActiveNav();\
+        this.parallaxEffect();\
+    \}\
+\
+    updateNavbar() \{\
+        const navbar = document.querySelector('.navbar');\
+        const scrolled = window.scrollY > 50;\
+        navbar.classList.toggle('scrolled', scrolled);\
+    \}\
+\
+    updateActiveNav() \{\
+        const sections = document.querySelectorAll('section[id]');\
+        const scrollPos = window.scrollY + 100;\
+\
+        sections.forEach(section => \{\
+            const sectionTop = section.offsetTop;\
+            const sectionHeight = section.clientHeight;\
+            const sectionId = section.getAttribute('id');\
+\
+            if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) \{\
+                document.querySelectorAll('.nav-link').forEach(link => \{\
+                    link.classList.remove('active');\
+                    if (link.getAttribute('data-page') === sectionId) \{\
+                        link.classList.add('active');\
+                    \}\
+                \});\
+            \}\
+        \});\
+    \}\
+\
+    // ============================================\
+    // \uc0\u1578 \u1601 \u1575 \u1593 \u1604 \u1575 \u1578  \u1575 \u1604 \u1605 \u1606 \u1578 \u1580 \u1575 \u1578  (Product Interactions)\
+    // ============================================\
+    setupProductInteractions() \{\
+        document.querySelectorAll('.product-card').forEach((card, index) => \{\
+            card.addEventListener('mouseenter', () => this.productHoverIn(card, index));\
+            card.addEventListener('mouseleave', () => this.productHoverOut(card));\
+            card.addEventListener('click', (e) => this.quickView(e, card));\
+        \});\
+    \}\
+\
+    productHoverIn(card, index) \{\
+        const image = card.querySelector('.product-image');\
+        const title = card.querySelector('.product-title');\
+        const price = card.querySelector('.product-price');\
+        const button = card.querySelector('.add-to-cart');\
+\
+        // \uc0\u1578 \u1571 \u1579 \u1610 \u1585 \u1575 \u1578  \u1575 \u1604 \u1581 \u1585 \u1603 \u1577 \
+        gsap.to(image, \{ scale: 1.08, duration: 0.4, ease: "power2.out" \});\
+        gsap.to([title, price], \{ \
+            y: -10, \
+            duration: 0.3, \
+            ease: "power2.out" \
+        \});\
+        gsap.to(button, \{ \
+            scale: 1.05, \
+            backgroundColor: '#e94560',\
+            duration: 0.3, \
+            ease: "power2.out" \
+        \});\
+\
+        // \uc0\u1578 \u1571 \u1579 \u1610 \u1585  \u1575 \u1604 \u1608 \u1605 \u1590 \u1577 \
+        this.createSparkle(card);\
+    \}\
+\
+    productHoverOut(card) \{\
+        gsap.to(card.querySelector('.product-image'), \{ scale: 1, duration: 0.3 \});\
+        gsap.to([card.querySelector('.product-title'), card.querySelector('.product-price')], \{ \
+            y: 0, duration: 0.3 \
+        \});\
+        gsap.to(card.querySelector('.add-to-cart'), \{ \
+            scale: 1, \
+            backgroundColor: '#0f3460',\
+            duration: 0.3 \
+        \});\
+    \}\
+\
+    createSparkle(element) \{\
+        const sparkle = document.createElement('div');\
+        sparkle.style.cssText = `\
+            position: absolute;\
+            width: 6px; height: 6px;\
+            background: radial-gradient(circle, #fff 0%, transparent 70%);\
+            border-radius: 50%;\
+            pointer-events: none;\
+            z-index: 10;\
+            animation: sparkle 0.6s ease-out forwards;\
+        `;\
+        sparkle.style.left = Math.random() * 100 + '%';\
+        sparkle.style.top = Math.random() * 100 + '%';\
+        element.appendChild(sparkle);\
+\
+        setTimeout(() => sparkle.remove(), 600);\
+    \}\
+\
+    // ============================================\
+    // \uc0\u1606 \u1592 \u1575 \u1605  \u1575 \u1604 \u1587 \u1604 \u1577  \u1575 \u1604 \u1584 \u1603 \u1610  (Smart Cart System)\
+    // ============================================\
+    setupCartSystem() \{\
+        this.cartCountElement = document.getElementById('cartCount');\
+        document.querySelectorAll('.add-to-cart').forEach(btn => \{\
+            btn.addEventListener('click', (e) => \{\
+                e.stopPropagation();\
+                const productCard = btn.closest('.product-card');\
+                const name = productCard.querySelector('.product-title').textContent;\
+                const price = parseFloat(productCard.querySelector('.product-price').textContent.replace('$', ''));\
+                this.addToCart(name, price);\
+            \});\
+        \});\
+    \}\
+\
+    addToCart(name, price) \{\
+        const item = \{\
+            id: Date.now(),\
+            name,\
+            price,\
+            quantity: 1,\
+            addedAt: new Date()\
+        \};\
+\
+        // \uc0\u1578 \u1581 \u1602 \u1602  \u1605 \u1606  \u1608 \u1580 \u1608 \u1583  \u1606 \u1601 \u1587  \u1575 \u1604 \u1605 \u1606 \u1578 \u1580 \
+        const existingItem = this.cart.find(cartItem => cartItem.name === name);\
+        if (existingItem) \{\
+            existingItem.quantity++;\
+        \} else \{\
+            this.cart.push(item);\
+        \}\
+\
+        this.saveCart();\
+        this.updateCartUI();\
+        this.showCartNotification(name);\
+        this.animateButton(btn);\
+    \}\
+\
+    saveCart() \{\
+        localStorage.setItem('trendwear-cart', JSON.stringify(this.cart));\
+        this.cartCount = this.cart.reduce((sum, item) => sum + item.quantity, 0);\
+    \}\
+\
+    updateCartUI() \{\
+        if (this.cartCountElement) \{\
+            this.cartCountElement.textContent = this.cartCount;\
+            this.cartCountElement.style.display = this.cartCount > 0 ? 'block' : 'none';\
+        \}\
+    \}\
+\
+    showCartNotification(productName) \{\
+        // \uc0\u1573 \u1588 \u1593 \u1575 \u1585  \u1575 \u1604 \u1573 \u1590 \u1575 \u1601 \u1577  \u1604 \u1604 \u1587 \u1604 \u1577 \
+        const notification = document.createElement('div');\
+        notification.innerHTML = `\
+            <div style="\
+                position: fixed;\
+                top: 20px;\
+                right: 20px;\
+                background: linear-gradient(135deg, #e94560, #d63384);\
+                color: white;\
+                padding: 1rem 1.5rem;\
+                border-radius: 12px;\
+                box-shadow: 0 15px 35px rgba(233,69,96,0.4);\
+                z-index: 10000;\
+                transform: translateX(400px);\
+                opacity: 0;\
+                font-weight: 600;\
+            ">\
+                \uc0\u9989  $\{productName\} \u1605 \u1590 \u1575 \u1601  \u1604 \u1604 \u1587 \u1604 \u1577 !\
+            </div>\
+        `;\
+        document.body.appendChild(notification);\
+\
+        // \uc0\u1581 \u1585 \u1603 \u1577  \u1575 \u1604 \u1573 \u1588 \u1593 \u1575 \u1585 \
+        gsap.to(notification, \{\
+            x: 0,\
+            opacity: 1,\
+            duration: 0.5,\
+            ease: "power2.out"\
+        \});\
+\
+        setTimeout(() => \{\
+            gsap.to(notification, \{\
+                x: 400,\
+                opacity: 0,\
+                duration: 0.5,\
+                ease: "power2.in",\
+                onComplete: () => notification.remove()\
+            \});\
+        \}, 3000);\
+    \}\
+\
+    // ============================================\
+    // \uc0\u1606 \u1605 \u1608 \u1584 \u1580  \u1575 \u1604 \u1578 \u1608 \u1575 \u1589 \u1604  (Contact Form)\
+    // ============================================\
+    setupContactForm() \{\
+        const form = document.querySelector('.contact-form');\
+        if (form) \{\
+            form.addEventListener('submit', (e) => \{\
+                e.preventDefault();\
+                this.submitContactForm();\
+            \});\
+        \}\
+    \}\
+\
+    async submitContactForm() \{\
+        const form = document.querySelector('.contact-form');\
+        const submitBtn = form.querySelector('.submit-btn');\
+        const originalText = submitBtn.textContent;\
+\
+        // Loading state\
+        submitBtn.textContent = '\uc0\u1580 \u1575 \u1585 \u1610  \u1575 \u1604 \u1573 \u1585 \u1587 \u1575 \u1604 ...';\
+        submitBtn.disabled = true;\
+\
+        // \uc0\u1605 \u1581 \u1575 \u1603 \u1575 \u1577  \u1575 \u1604 \u1573 \u1585 \u1587 \u1575 \u1604 \
+        await new Promise(resolve => setTimeout(resolve, 2000));\
+\
+        // \uc0\u1606 \u1580 \u1575 \u1581  \u1575 \u1604 \u1573 \u1585 \u1587 \u1575 \u1604 \
+        gsap.to(submitBtn, \{\
+            scale: 0.95,\
+            duration: 0.1,\
+            yoyo: true,\
+            repeat: 1\
+        \});\
+\
+        alert('\uc0\u9989  \u1578 \u1605  \u1573 \u1585 \u1587 \u1575 \u1604  \u1585 \u1587 \u1575 \u1604 \u1578 \u1603  \u1576 \u1606 \u1580 \u1575 \u1581 ! \u1587 \u1606 \u1585 \u1583  \u1593 \u1604 \u1610 \u1603  \u1602 \u1585 \u1610 \u1576 \u1575 \u1611 .');\
+        form.reset();\
+        submitBtn.textContent = originalText;\
+        submitBtn.disabled = false;\
+    \}\
+\
+    // ============================================\
+    // \uc0\u1581 \u1585 \u1603 \u1575 \u1578  Hero \u1575 \u1604 \u1605 \u1578 \u1602 \u1583 \u1605 \u1577 \
+    // ============================================\
+    setupHeroAnimation() \{\
+        // Floating elements\
+        this.createFloatingElements();\
+\
+        // Typing effect \uc0\u1604 \u1604 \u1593 \u1606 \u1608 \u1575 \u1606 \
+        this.typeWriterEffect();\
+    \}\
+\
+    createFloatingElements() \{\
+        const hero = document.querySelector('.hero');\
+        for (let i = 0; i < 12; i++) \{\
+            const float = document.createElement('div');\
+            float.style.cssText = `\
+                position: absolute;\
+                width: $\{Math.random() * 60 + 20\}px;\
+                height: $\{Math.random() * 60 + 20\}px;\
+                background: rgba(255,255,255,0.1);\
+                border-radius: 50%;\
+                animation: float $\{6 + Math.random() * 4\}s ease-in-out infinite;\
+                left: $\{Math.random() * 100\}%;\
+                top: $\{Math.random() * 100\}%;\
+            `;\
+            float.style.animationDelay = `$\{Math.random() * 2\}s`;\
+            hero.appendChild(float);\
+        \}\
+    \}\
+\
+    typeWriterEffect() \{\
+        const heroTitle = document.querySelector('.hero h1');\
+        if (heroTitle) \{\
+            const text = heroTitle.textContent;\
+            heroTitle.textContent = '';\
+            let i = 0;\
+            const type = () => \{\
+                if (i < text.length) \{\
+                    heroTitle.textContent += text.charAt(i);\
+                    i++;\
+                    setTimeout(type, 100);\
+                \}\
+            \};\
+            setTimeout(type, 500);\
+        \}\
+    \}\
+\
+    // ============================================\
+    // \uc0\u1578 \u1571 \u1579 \u1610 \u1585  Parallax\
+    // ============================================\
+    setupParallax() \{\
+        this.parallaxElements = document.querySelectorAll('[data-parallax]');\
+    \}\
+\
+    parallaxEffect() \{\
+        if (!this.parallaxElements) return;\
+        \
+        this.parallaxElements.forEach(el => \{\
+            const speed = el.getAttribute('data-parallax');\
+            const yPos = -(window.scrollY * speed);\
+            el.style.transform = `translateY($\{yPos\}px)`;\
+        \});\
+    \}\
+\
+    // ============================================\
+    // Quick View Modal\
+    // ============================================\
+    quickView(e, card) \{\
+        e.stopPropagation();\
+        const modal = document.createElement('div');\
+        modal.className = 'quick-view-modal';\
+        modal.innerHTML = `\
+            <div class="modal-overlay" onclick="this.parentElement.remove()">\
+                <div class="modal-content">\
+                    <div class="modal-image">\
+                        $\{card.querySelector('img').outerHTML\}\
+                    </div>\
+                    <div class="modal-info">\
+                        <h3>$\{card.querySelector('.product-title').textContent\}</h3>\
+                        <div class="modal-price">$\{card.querySelector('.product-price').textContent\}</div>\
+                        <p>\uc0\u1605 \u1606 \u1578 \u1580  \u1593 \u1575 \u1604 \u1610  \u1575 \u1604 \u1580 \u1608 \u1583 \u1577  \u1605 \u1589 \u1606 \u1608 \u1593  \u1605 \u1606  \u1571 \u1601 \u1590 \u1604  \u1575 \u1604 \u1605 \u1608 \u1575 \u1583 . \u1605 \u1578 \u1608 \u1601 \u1585  \u1576 \u1580 \u1605 \u1610 \u1593  \u1575 \u1604 \u1605 \u1602 \u1575 \u1587 \u1575 \u1578 .</p>\
+                        <div class="modal-actions">\
+                            <button class="add-to-cart-btn" onclick="trendWearEffects.addToCart('$\{card.querySelector('.product-title').textContent\}', $\{parseFloat(card.querySelector('.product-price').textContent.replace('$', ''))\})">\
+                                \uc0\u1571 \u1590 \u1601  \u1604 \u1604 \u1587 \u1604 \u1577 \
+                            </button>\
+                            <button class="buy-now-btn">\uc0\u1575 \u1588 \u1578 \u1585 \u1616  \u1575 \u1604 \u1570 \u1606 </button>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+        `;\
+        document.body.appendChild(modal);\
+    \}\
+\
+    // ============================================\
+    // \uc0\u1578 \u1581 \u1605 \u1610 \u1604  \u1575 \u1604 \u1605 \u1606 \u1578 \u1580 \u1575 \u1578  \u1575 \u1604 \u1583 \u1610 \u1606 \u1575 \u1605 \u1610 \u1603 \u1610 \
+    // ============================================\
+    loadProducts() \{\
+        const productsGrid = document.querySelector('.products-grid');\
+        const products = [\
+            \{ name: '\uc0\u1580 \u1575 \u1603 \u1610 \u1578  \u1580 \u1610 \u1606 \u1586  \u1603 \u1604 \u1575 \u1587 \u1610 \u1603 ', price: 89.99, img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400' \},\
+            \{ name: '\uc0\u1578 \u1610 \u1588 \u1585 \u1578  \u1571 \u1576 \u1610 \u1590  \u1601 \u1575 \u1582 \u1585 ', price: 29.99, img: 'https://images.unsplash.com/photo-1596770524103-e6d8d8eab37e?w=400' \},\
+            // \uc0\u1571 \u1590 \u1601  \u1575 \u1604 \u1605 \u1586 \u1610 \u1583 ...\
+        ];\
+\
+        products.forEach(product => \{\
+            const card = document.createElement('div');\
+            card.className = 'product-card fade-in';\
+            card.innerHTML = `\
+                <img src="$\{product.img\}" alt="$\{product.name\}" class="product-image">\
+                <div class="product-info">\
+                    <h3 class="product-title">$\{product.name\}</h3>\
+                    <div class="product-price">$$\{product.price\}</div>\
+                    <button class="add-to-cart">\uc0\u1571 \u1590 \u1601  \u1604 \u1604 \u1587 \u1604 \u1577 </button>\
+                </div>\
+            `;\
+            productsGrid.appendChild(card);\
+        \});\
+\
+        this.setupProductInteractions(); // \uc0\u1573 \u1593 \u1575 \u1583 \u1577  \u1578 \u1607 \u1610 \u1574 \u1577  \u1575 \u1604 \u1578 \u1601 \u1575 \u1593 \u1604 \u1575 \u1578 \
+    \}\
+\
+    // ============================================\
+    // Lifecycle Methods\
+    // ============================================\
+    handleResize() \{\
+        // \uc0\u1573 \u1593 \u1575 \u1583 \u1577  \u1581 \u1587 \u1575 \u1576  \u1575 \u1604 \u1605 \u1608 \u1575 \u1590 \u1593  \u1593 \u1606 \u1583  \u1578 \u1594 \u1610 \u1610 \u1585  \u1581 \u1580 \u1605  \u1575 \u1604 \u1588 \u1575 \u1588 \u1577 \
+    \}\
+\
+    handleLoad() \{\
+        // \uc0\u1578 \u1571 \u1579 \u1610 \u1585 \u1575 \u1578  \u1575 \u1604 \u1578 \u1581 \u1605 \u1610 \u1604 \
+        document.body.classList.add('loaded');\
+    \}\
+\}\
+\
+// ============================================\
+// GSAP Animation Library (\uc0\u1605 \u1581 \u1605 \u1617 \u1604  \u1605 \u1581 \u1604 \u1610 \u1575 \u1611 )\
+/*\
+ * GSAP 3.12.2\
+ * https://gsap.com\
+ */\
+(function() \{\
+    "use strict";\
+    window.gsap = \{\
+        to: function(target, vars) \{\
+            const start = target._gsap || (target._gsap = \{\});\
+            const tween = \{\
+                duration: vars.duration || 0.5,\
+                ease: vars.ease || "power2.out",\
+                onComplete: vars.onComplete\
+            \};\
+            \
+            const fromProps = \{\};\
+            const toProps = vars;\
+            \
+            Object.keys(toProps).forEach(prop => \{\
+                if (prop !== 'duration' && prop !== 'ease' && prop !== 'onComplete') \{\
+                    fromProps[prop] = start[prop] || 0;\
+                    start[prop] = toProps[prop];\
+                \}\
+            \});\
+            \
+            let progress = 0;\
+            const startTime = performance.now();\
+            const animate = () => \{\
+                const elapsed = (performance.now() - startTime) / 1000;\
+                progress = Math.min(elapsed / tween.duration, 1);\
+                \
+                // Simple ease calculation\
+                const eased = progress <= 0.5 \
+                    ? 2 * progress * progress \
+                    : -1 + (4 - 2 * progress) * progress;\
+                \
+                Object.keys(start).forEach(prop => \{\
+                    if (typeof start[prop] === 'number') \{\
+                        target.style[prop] = fromProps[prop] + (start[prop] - fromProps[prop]) * eased + (prop.includes('scale') ? '' : 'px');\
+                    \}\
+                \});\
+                \
+                if (progress < 1) \{\
+                    requestAnimationFrame(animate);\
+                \} else if (tween.onComplete) \{\
+                    tween.onComplete();\
+                \}\
+            \};\
+            requestAnimationFrame(animate);\
+        \}\
+    \};\
+\})();\
+\
+// ============================================\
+// \uc0\u1576 \u1583 \u1569  \u1575 \u1604 \u1578 \u1591 \u1576 \u1610 \u1602 \
+// ============================================\
+const trendWearEffects = new TrendWearEffects();\
+\
+// Global functions \uc0\u1604 \u1604 \u1600  onclick\
+window.addToCart = (name, price) => trendWearEffects.addToCart(name, price);\
+\
+// CSS \uc0\u1604 \u1604 \u1600  Quick View Modal\
+const modalCSS = `\
+.quick-view-modal \{\
+    position: fixed;\
+    top: 0;\
+    left: 0;\
+    width: 100%;\
+    height: 100%;\
+    background: rgba(0,0,0,0.8);\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    z-index: 10000;\
+    backdrop-filter: blur(10px);\
+\}\
+.modal-overlay \{\
+    width: 100%;\
+    height: 100%;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+\}\
+.modal-content \{\
+    background: white;\
+    border-radius: 24px;\
+    max-width: 600px;\
+    width: 90%;\
+    max-height: 90vh;\
+    overflow: hidden;\
+    box-shadow: 0 30px 100px rgba(0,0,0,0.3);\
+    animation: modalSlideIn 0.4s cubic-bezier(0.4,}
